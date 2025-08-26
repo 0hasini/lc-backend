@@ -1,7 +1,6 @@
 const mongoose = require("mongoose")
-// import { boolean } from 'zod/v4';
 const Schema = mongoose.Schema;
-const ObjectId = mongoose.ObjectId;
+const ObjectId = Schema.Types.ObjectId;
 
 // Assignment by Instructor
 const assignmentSchema = new Schema({
@@ -11,7 +10,7 @@ const assignmentSchema = new Schema({
   },
   id: {
     type: Number,
-    required: true //increments by itself
+    required: true
   },
   description: String,
   instructorId: {
@@ -19,12 +18,13 @@ const assignmentSchema = new Schema({
     ref: 'User',
     required: true
   },
-  deadline: Date,
-  postedAt: {
-    type: Date,
-    default: Date.now
+  dueDate: {
+    type: Date
+  },
+  dueTime:{
+    type: String
   }
-});
+}, {timestamps: true });
 
 // Submission by Student
 const submissionSchema = new Schema({
@@ -46,7 +46,7 @@ const submissionSchema = new Schema({
   submittedAt: Date,
   reviewStatus: {
     type: String,
-    enum: ['reviewed', 'review_in_progress', 'peer_assignment_review', null],
+    enum: ['reviewed', 'review_in_progress', 'peer_assignment_review'],
     default: null
   }
 });

@@ -1,6 +1,6 @@
 const mongoose = require("mongoose")
 const Schema = mongoose.Schema;
-const ObjectId = mongoose.ObjectId;
+const ObjectId = Schema.Types.ObjectId;
 
 
 const questionSchema = new Schema({
@@ -19,7 +19,7 @@ const questionSchema = new Schema({
         type: String, 
         required: true 
     },
-    type: {
+    mode: {
         type: String,
         enum: ['easy', 'medium', 'hard'],
         required: true
@@ -37,7 +37,7 @@ const questionSchema = new Schema({
     },
     reward: { 
         type: Number, 
-        default: 1 
+        default: 2
     }, //can be changed by the instructor or idk
     timestamp: { 
         type: Date, 

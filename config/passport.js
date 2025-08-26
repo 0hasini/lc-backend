@@ -31,6 +31,8 @@ passport.use(
       clientID: process.env.CLIENT_ID,
       clientSecret: process.env.CLIENT_SECRET,
       callbackURL: "/auth/google/callback",
+      scope: ["profile", "email"],
+      prompt: "select_account",
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
